@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Computer - โรงเรียนภูเก็ตวิทยาลัย</title>
+    <meta name="description" content="เว็บไซต์เรียนรู้เกี่ยวกับ Quantum Computer สำหรับนักเรียน โรงเรียนภูเก็ตวิทยาลัย">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. CORE & COLOR PALETTE
+           ========================================================================== */
+        :root {
+            --bg-purple-dark: #1b1754;
+            --bg-purple-main: #24206f;
+            --bg-blue-deep: #112c80;
+            --bg-content-dark: #0a0f2c;
+            --accent-purple: #9d52f2;
+            --accent-purple-hover: #8332db;
+            --accent-blue-bright: #3f70d9;
+            --accent-cyan: #56c9e8;
+            --color-black: #000000;
+            --color-white: #ffffff;
+            --text-gray-light: #e0e6ed;
+            --transition-standard: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-purple-dark);
+            color: var(--color-white);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--bg-purple-main);
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ==========================================================================
+           2. HEADER & NAVIGATION
+           ========================================================================== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 24px 24px 16px 24px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(20,16,68,0.98) 0%, rgba(36,32,111,0.95) 100%);
+            backdrop-filter: blur(8px);
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .quantum-logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #120e3d;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .quantum-logo-icon i {
+            font-size: 28px;
+            color: var(--color-white);
+        }
+
+        .site-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: var(--color-white);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .main-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 0 4px;
+        }
+
+        .nav-btn {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            text-decoration: none;
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border-radius: 4px;
+            border: 1px solid #1a1a1a;
+            transition: var(--transition-standard);
+            cursor: pointer;
+            user-select: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover, .nav-btn:focus-visible {
+            background-color: #1a1a1a;
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+            outline: none;
+        }
+
+        .nav-btn.active {
+            background-color: #1a1a1a;
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            box-shadow: inset 0 0 8px rgba(86, 201, 232, 0.3);
+        }
+
+        .nav-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           3. HERO IMAGE SECTION
+           ========================================================================== */
+        .hero-section {
+            padding: 24px 24px 0 24px;
+            margin-bottom: 24px;
+        }
+
+        .hero-image-wrapper {
+            width: 100%;
+            height: 380px;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255, 255, 255, 0.08);
+            background-color: #0d0d1f;
+            position: relative;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        /* ==========================================================================
+           4. WHAT IS QUANTUM COMPUTER SECTION
+           ========================================================================== */
+        .info-section {
+            background-color: var(--bg-content-dark);
+            padding: 28px 28px 32px 28px;
+            position: relative;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            scroll-margin-top: 130px;
+        }
+
+        .section-title-gradient {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--accent-purple);
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .section-title-gradient .title-highlight {
+            color: #6187f5;
+        }
+
+        .info-content-text {
+            color: var(--text-gray-light);
+            font-size: 1.08rem;
+            line-height: 1.7;
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .info-content-text::before {
+            content: "•";
+            position: absolute;
+            left: 6px;
+            top: 0;
+            color: var(--text-gray-light);
+            font-size: 1.4rem;
+        }
+
+        .read-more-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 14px;
+        }
+
+        .read-more-btn {
+            color: var(--accent-purple);
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: var(--transition-standard);
+        }
+
+        .read-more-btn:hover, .read-more-btn:focus-visible {
+            color: var(--accent-cyan);
+            outline: none;
+        }
+
+        .extra-content {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+            color: #b0c4de;
+            font-size: 1rem;
+        }
+
+        .extra-content.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        /* ==========================================================================
+           5. NEWSLETTER / CONTACT SECTION
+           ========================================================================== */
+        .newsletter-section {
+            background: linear-gradient(135deg, #0e1d52 0%, #153c9e 100%);
+            padding: 32px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            position: relative;
+            border-top: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .newsletter-left {
+            flex: 1;
+        }
+
+        .newsletter-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #3b93f7;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .email-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 420px;
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            outline: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-black);
+            background-color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: var(--transition-standard);
+        }
+
+        .email-input::placeholder {
+            color: #888;
+            font-weight: 600;
+        }
+
+        .email-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(86, 201, 232, 0.5);
+        }
+
+        .subscribe-btn {
+            align-self: flex-start;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            border: 1px solid var(--accent-blue-bright);
+            padding: 8px 22px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-standard);
+        }
+
+        .subscribe-btn:hover, .subscribe-btn:focus-visible {
+            background-color: var(--accent-blue-bright);
+            color: var(--color-white);
+            box-shadow: 0 4px 12px rgba(63, 112, 217, 0.4);
+            outline: none;
+        }
+
+        .subscribe-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .newsletter-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-right: 10px;
+        }
+
+        .envelope-icon-large {
+            font-size: 110px;
+            color: var(--color-black);
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+            transition: var(--transition-standard);
+        }
+
+        .envelope-icon-large:hover {
+            transform: scale(1.05) rotate(-3deg);
+        }
+
+        /* ==========================================================================
+           6. FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            text-align: center;
+            padding: 24px 20px;
+            margin-top: auto;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .school-name {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .school-address {
+            font-size: 1.05rem;
+            color: #b3b3b3;
+            font-weight: 300;
+        }
+
+        /* ==========================================================================
+           7. MODAL DIALOG (LOGIN) & TOAST
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-standard);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            background-color: #12183a;
+            border: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transform: scale(0.8);
+            transition: var(--transition-standard);
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: none;
+            border: none;
+            color: #aaa;
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition-standard);
+            line-height: 1;
+        }
+
+        .modal-close-btn:hover, .modal-close-btn:focus-visible {
+            color: var(--color-white);
+            outline: none;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            color: var(--accent-cyan);
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .modal-form-group {
+            margin-bottom: 16px;
+        }
+
+        .modal-form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            color: var(--text-gray-light);
+        }
+
+        .modal-form-input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 6px;
+            border: 1px solid #2a3468;
+            background-color: #080c24;
+            color: var(--color-white);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition-standard);
+        }
+
+        .modal-form-input:focus {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 8px rgba(86, 201, 232, 0.3);
+        }
+
+        .modal-submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-purple);
+            color: var(--color-white);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: var(--transition-standard);
+        }
+
+        .modal-submit-btn:hover, .modal-submit-btn:focus-visible {
+            background-color: var(--accent-purple-hover);
+            outline: none;
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #10b981;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            font-size: 1rem;
+            font-weight: 600;
+            z-index: 2000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: var(--transition-standard);
+            pointer-events: none;
+        }
+
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2.6rem;
+            }
+
+            .main-nav {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+
+            .nav-btn {
+                font-size: 0.95rem;
+                padding: 10px 2px;
+            }
+
+            .hero-image-wrapper {
+                height: 280px;
+            }
+
+            .newsletter-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 28px 20px;
+            }
+
+            .email-form {
+                align-items: center;
+                margin: 0 auto;
+            }
+
+            .subscribe-btn {
+                align-self: center;
+            }
+
+            .envelope-icon-large {
+                font-size: 80px;
+            }
+            
+            .toast-notification {
+                left: 20px;
+                right: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 16px 12px;
+            }
+
+            .header-brand {
+                gap: 10px;
+            }
+
+            .site-title {
+                font-size: 2.2rem;
+            }
+
+            .main-nav {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-image-wrapper {
+                height: 210px;
+            }
+
+            .section-title-gradient {
+                font-size: 1.35rem;
+            }
+
+            .info-content-text {
+                font-size: 0.98rem;
+            }
+
+            .newsletter-title {
+                font-size: 1.4rem;
+            }
+
+            .email-input {
+                font-size: 1rem;
+                padding: 10px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <!-- ==========================================
+             HEADER & NAVIGATION
+             ========================================== -->
+        <header id="home">
+            <div class="header-brand">
+                <div class="quantum-logo-icon" aria-label="Quantum Computer Logo">
+                    <i class="fa-solid fa-atom"></i>
+                </div>
+                <h1 class="site-title">Quantum Computer</h1>
+            </div>
+
+            <nav class="main-nav" aria-label="Main Navigation">
+                <a href="#home" class="nav-btn active">หน้าหลัก</a>
+                <a href="https://betatester112233.github.io/About/" class="nav-btn">เกี่ยวกับ</a>
+                <a href="https://betatester112233.github.io/ex./" class="nav-btn">ตัวอย่าง</a>
+                <button type="button" class="nav-btn" id="openLoginBtn">เข้าสู่ระบบ</button>
+            </nav>
+        </header>
+
+        <!-- HERO IMAGE -->
+        <section class="hero-section">
+            <div class="hero-image-wrapper">
+                <img id="quantumHeroImage" 
+                     src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/D-Wave_2000Q.jpg/1280px-D-Wave_2000Q.jpg" 
+                     alt="D-Wave 2000Q Quantum Computer System"
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80';">
+            </div>
+        </section>
+
+        <!-- MAIN CONTENT -->
+        <section id="about" class="info-section">
+            <h2 class="section-title-gradient">
+                อะไรคือ <span class="title-highlight">ควอนตัมคอมพิวเตอร์?</span>
+            </h2>
+
+            <div class="info-content-text">
+                คือ เครื่องคำนวณยุคใหม่ที่ประมวลผลข้อมูลด้วยกฎฟิสิกส์ควอนตัม ซึ่งเป็นกฎที่อธิบายพฤติกรรมของสิ่งที่มีขนาดเล็กระดับอะตอมหรืออนุภาค ทำให้มันมีความสามารถในการประมวลผลโจทย์คณิตศาสตร์ที่ซับซ้อนบางประเภทได้รวดเร็วกว่าซูเปอร์คอมพิวเตอร์ที่เร็วที่สุดในปัจจุบันหลายล้านเท่า
+            </div>
+
+            <div id="extraInfo" class="extra-content">
+                ควอนตัมคอมพิวเตอร์ใช้หน่วยประมวลผลที่เรียกว่า <strong>Qubit (ควอนตัมบิต)</strong> ซึ่งแตกต่างจาก Bit ปกติที่สามารถเป็นได้แค่ 0 หรือ 1 เท่านั้น โดย Qubit สามารถอยู่ในสถานะซ้อนทับ (Superposition) และมีความเกี่ยวพันกัน (Entanglement) ทำให้ประมวลผลคำสั่งจำนวนมหาศาลได้พร้อมๆ กันในเวลาอันสั้น
+            </div>
+
+            <div class="read-more-wrapper">
+                <button type="button" id="readMoreBtn" class="read-more-btn" aria-expanded="false" aria-controls="extraInfo">อ่านเพิ่มเติม</button>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER / CONTACT SECTION -->
+        <section class="newsletter-section">
+            <div class="newsletter-left">
+                <h2 class="newsletter-title">ติดตามข่าวสารเพิ่มเติม</h2>
+                <form id="newsletterForm" class="email-form" novalidate>
+                    <div class="input-group">
+                        <input type="email" id="emailInput" class="email-input" placeholder="E-mail" required aria-label="E-mail">
+                    </div>
+                    <button type="submit" id="newsletterBtn" class="subscribe-btn">สมัครรับข่าวสาร</button>
+                </form>
+            </div>
+            <div class="newsletter-right">
+                <i class="fa-regular fa-envelope envelope-icon-large" aria-hidden="true"></i>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="school-name">โรงเรียนภูเก็ตวิทยาลัย</div>
+            <div class="school-address">73/7 ถนนเทพกษัตรี ต.ตลาดใหญ่ อ.เมือง จ.ภูเก็ต</div>
+        </footer>
+    </div>
+
+    <!-- LOGIN MODAL POPUP -->
+    <div id="loginModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button type="button" class="modal-close-btn" id="closeLoginBtn" aria-label="Close modal">&times;</button>
+            <h3 id="modalTitle" class="modal-title"><i class="fa-solid fa-user-lock"></i> เข้าสู่ระบบ</h3>
+            <form id="loginForm">
+                <div class="modal-form-group">
+                    <label for="username">ชื่อผู้ใช้งาน หรือ อีเมล</label>
+                    <input type="text" id="username" class="modal-form-input" required placeholder="Student ID / Email">
+                </div>
+                <div class="modal-form-group">
+                    <label for="password">รหัสผ่าน</label>
+                    <input type="password" id="password" class="modal-form-input" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="loginSubmitBtn" class="modal-submit-btn">เข้าสู่ระบบ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toastNotification" class="toast-notification" role="alert" aria-live="polite"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginModal = document.getElementById('loginModal');
+            const openLoginBtn = document.getElementById('openLoginBtn');
+            const closeLoginBtn = document.getElementById('closeLoginBtn');
+            const readMoreBtn = document.getElementById('readMoreBtn');
+            const extraInfo = document.getElementById('extraInfo');
+            const toastNotification = document.getElementById('toastNotification');
+            const usernameInput = document.getElementById('username');
+            const loginForm = document.getElementById('loginForm');
+            const newsletterForm = document.getElementById('newsletterForm');
+
+            let toastTimer;
+
+            function openModal() {
+                loginModal.classList.add('active');
+                loginModal.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('modal-open');
+                setTimeout(() => usernameInput.focus(), 100);
+            }
+
+            function closeModal() {
+                loginModal.classList.remove('active');
+                loginModal.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('modal-open');
+                openLoginBtn.focus();
+            }
+
+            openLoginBtn.addEventListener('click', openModal);
+            closeLoginBtn.addEventListener('click', closeModal);
+
+            loginModal.addEventListener('click', (e) => {
+                if (e.target === loginModal) closeModal();
+            });
+
+            loginModal.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal();
+                    return;
+                }
+
+                if (e.key === 'Tab') {
+                    const focusableElements = loginModal.querySelectorAll('button, input');
+                    const firstElement = focusableElements[0];
+                    const lastElement = focusableElements[focusableElements.length - 1];
+
+                    if (e.shiftKey && document.activeElement === firstElement) {
+                        lastElement.focus();
+                        e.preventDefault();
+                    } else if (!e.shiftKey && document.activeElement === lastElement) {
+                        firstElement.focus();
+                        e.preventDefault();
+                    }
+                }
+            });
+
+            readMoreBtn.addEventListener('click', () => {
+                const isExpanded = extraInfo.classList.toggle('show');
+                readMoreBtn.textContent = isExpanded ? 'ย่อข้อความ' : 'อ่านเพิ่มเติม';
+                readMoreBtn.setAttribute('aria-expanded', isExpanded);
+            });
+
+            window.showToast = function(message, duration = 3500) {
+                clearTimeout(toastTimer);
+                toastNotification.textContent = message;
+                toastNotification.classList.add('show');
+                toastTimer = setTimeout(() => {
+                    toastNotification.classList.remove('show');
+                }, duration);
+            };
+
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('emailInput').value;
+                if (email) {
+                    showToast('สมัครรับข่าวสารเรียบร้อยแล้ว!');
+                    newsletterForm.reset();
+                }
+            });
+
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                showToast('เข้าสู่ระบบสำเร็จ!');
+                closeModal();
+                loginForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
